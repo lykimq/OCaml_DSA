@@ -9,11 +9,9 @@ let run_cmd cmd =
 
 let test_greet () =
   let args = [ "input"; "Gwen" ] in
-  let start_cmd =
-    Bos.Cmd.(v "dune" % "exec" % "ocaml_cli_examples" %% of_list args)
-  in
+  let start_cmd = Bos.Cmd.(v "../bin/main.exe" %% of_list args) in
   let output = run_cmd start_cmd in
-  check string "check output" output "Hello, Gwen"
+  check string "check output" "Hello, Gwen" output
 
 let () =
   run "CLI Tests"

@@ -14,23 +14,17 @@ let run_cmd cmd =
    Executes the CLI with "--g" flag and checks if it properly greets the user *)
 let test_greet () =
   let args = [ "Gwen" ] in
-  let start_cmd =
-    Bos.Cmd.(v "dune" % "exec" % "arg_cli" % "--" % "--g" %% of_list args)
-    (* Note: "--" separates dune args from our program args *)
-  in
+  let start_cmd = Bos.Cmd.(v "../bin/main_arg_cli.exe" % "--g" %% of_list args) in
   let output = run_cmd start_cmd in
-  check string "check greet output" output "Hello, Gwen"
+  check string "check greet output" "Hello, Gwen" output
 
 (* Test the goodbye functionality
    Executes the CLI with "--b" flag and checks if it properly says goodbye *)
 let test_goodbye () =
   let args = [ "Gwen" ] in
-  let start_cmd =
-    Bos.Cmd.(v "dune" % "exec" % "arg_cli" % "--" % "--b" %% of_list args)
-    (* Note: "--" separates dune args from our program args *)
-  in
+  let start_cmd = Bos.Cmd.(v "../bin/main_arg_cli.exe" % "--b" %% of_list args) in
   let output = run_cmd start_cmd in
-  check string "check greet output" output "Goodbye, Gwen"
+  check string "check goodbye output" "Goodbye, Gwen" output
 
 (* Main test runner
    Registers and executes all test cases under the "OASIS CLI Tests" suite *)

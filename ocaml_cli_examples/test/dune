@@ -1,7 +1,12 @@
+; The tests run the built executables directly: calling "dune exec" from
+; inside "dune test" cannot find the programs.
+
 (test
  (name test_ocaml_cli_examples)
+ (deps ../bin/main.exe)
  (libraries alcotest bos rresult ocaml_cli_examples))
 
 (test
  (name test_arg_cli)
+ (deps ../bin/main_arg_cli.exe)
  (libraries alcotest bos rresult ocaml_cli_examples))

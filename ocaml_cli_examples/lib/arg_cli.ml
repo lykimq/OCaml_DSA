@@ -7,7 +7,7 @@ let parse_args () =
   (* Mutable references to store the action type and name *)
   let action = ref None in
   let name = ref "" in
-  let usage_msg = "Usage: oasis_cli -g NAME | -b NAME" in
+  let usage_msg = "Usage: arg_cli --g NAME | --b NAME" in
 
   (* Handler for the greet command *)
   let set_greet n =
@@ -36,4 +36,4 @@ let parse_args () =
   match !action with
   | Some "greet" -> greet !name
   | Some "goodbye" -> goodbye !name
-  | _ -> Printf.eprintf "No action specified. Use -g or -b.\n"
+  | _ -> Printf.eprintf "No action specified. Use --g or --b.\n"
